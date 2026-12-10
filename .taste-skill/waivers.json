@@ -1,0 +1,4 @@
+[
+  { "check": "scroll-reveal", "target": "section#proses > div.wrap > div.frame.fill", "reason": "the kit's own diagram (assets/diagrams, unchanged) starts its 3.2 s pulse loop when on screen, as diagrams.md says ('It runs only on screen'); nothing fades or rises, the nodes are drawn at rest" },
+  { "check": "cut-text", "target": "div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap", "reason": "the kit's diagram phone layout (unchanged) sets each label under its 32px icon tile, wider than the tile by design; every label reads whole in the 390 shot" }
+]

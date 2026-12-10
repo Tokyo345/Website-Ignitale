@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Ignitale</title><g transform="translate(-8.06 -9.99) scale(1.063)">
+
+<defs><linearGradient id="ignitale-heat" gradientUnits="userSpaceOnUse" x1="106.83" y1="245.48" x2="176.21" y2="14.52"><stop offset="0" stop-color="#F53B02"/><stop offset="0.5" stop-color="#FF6B1A"/><stop offset="1" stop-color="#E8B86D"/></linearGradient></defs><path fill="url(#ignitale-heat)" d="M184.26 129.81C188.3 145.26 191.21 162.25 191.21 181.48A64 64 0 0 1 63.94 191.12ZM78.02 159.25C83.69 84.58 131.59 44.27 176.66 14.22C168.88 42.51 181.2 68.66 192.06 101.15Z"/>
+</g></svg>

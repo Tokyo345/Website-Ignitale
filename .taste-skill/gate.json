@@ -1,0 +1,505 @@
+{
+ "start": "2026-12-10T13:26:37.976Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-10T13:48:11.608Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 21,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T14:20:05.531Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 2,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-10T14:28:23.362Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 7,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/client/index.html",
+  "url": null,
+  "root": "dist/client",
+  "kind": "software",
+  "category": "AI commercial video production for brands",
+  "primary": "Kirim brief",
+  "rounds": 3,
+  "start": "2026-12-10T13:26:37.976Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "a2cf8920803dda38:4304fc01",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a2cf8920803dda38",
+ "page": "dist/client/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#proses > div.wrap > div.frame.fill \"Brief Produksi 16:9 YouTube 9:16 Reels 1\"",
+    "msg": "starts \"color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(3)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#proses > div.wrap > div.frame.fill \"Brief Produksi 16:9 YouTube 9:16 Reels 1\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Brief\"",
+    "msg": "runs past the edge of its box div.frame.fill > div.dg > div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) (and 4 more like it: \"16:9\", \"9:16\", \"1:1\", \"Tayang\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Brief\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "#karya a.tile.tile--portrait \"Iklan minuman, 30 detikTVC dan i\"",
+    "msg": "ends at x 187; the right line is 366",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Iklan minuman, 30 detikTVC dan i\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#karya a.tile.tile--portrait \"Video produk kopi seduh, 45 deti\"",
+    "msg": "starts at x 203; the lines are 24 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Video produk kopi seduh, 45 deti\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "#karya a.tile.tile--portrait \"Video produk jam tangan, 20 deti\"",
+    "msg": "ends at x 187; the right line is 366",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Video produk jam tangan, 20 deti\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#karya a.tile.tile--portrait \"Iklan perawatan kulit, 15 detikT\"",
+    "msg": "starts at x 203; the lines are 24 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Iklan perawatan kulit, 15 detikT\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "#karya a.tile.tile--portrait \"Video produk parfum, 30 detikVid\"",
+    "msg": "ends at x 187; the right line is 366",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Video produk parfum, 30 detikVid\""
+    ]
+   },
+   {
+    "check": "edge-left",
+    "where": "#karya a.tile.tile--portrait \"Brand film kota malam, 90 detikB\"",
+    "msg": "starts at x 203; the lines are 24 and the column starts",
+    "fix": "start it on the .wrap left line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-left"
+    ],
+    "wheres": [
+     "#karya a.tile.tile--portrait \"Brand film kota malam, 90 detikB\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#harga section.section \"3 paket video. Harga final mengi\"",
+    "msg": "framed, 30px of #tentang section.section \"Nama Ignitale. Ignite dan tale, \" shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#harga section.section \"3 paket video. Harga final mengi\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "h2#cerita-h \"Every brand has a tale. We ignite it. Ti\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#tentang-h \"Nama Ignitale. Ignite dan tale, menyalak\"",
+    "msg": "\"Nama Ignitale. Ignite dan tale, menyalakan cerita.\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Kirim brief\"",
+    "msg": "\"Kirim brief\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"photo-f61878244-960.webp\"",
+    "msg": "7 photographs in more than one look: lightness from 0.11 to 0.67; saturation from 0.17 to 0.54; the odd one out is photo-f61878244-960.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Kirim brief\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h2#cerita-h \"Every brand has a tale. We ignite it. Ti\"",
+    "msg": "a section heading of 29 words on 4 lines at 48px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Langsung ke isi\"",
+    "msg": "the first Tab stop is \"Langsung ke isi\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"kirim brief\"",
+    "msg": "\"kirim brief\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#proses \"Dari brief ke video dalam 4 langkah\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#tentang / footer#contact",
+    "msg": "218px between these sections, +54% against the median 142px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "section#proses \"Dari brief ke video dalam 4 langkah\"",
+    "msg": "an empty hole 392x216px inside the section (26% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid > a.tile.tile--portrait:nth-of-type(1) > div.tile__media > img \"photo-f61878244-500.webp\"",
+    "msg": "9 photographs in more than one look: lightness from 0.12 to 0.72; saturation from 0.16 to 0.54; the odd one out is photo-f61878244-500.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 140,
+   "layout": 5
+  }
+ },
+ "open": [
+  {
+   "check": "edge-right",
+   "where": "#karya a.tile.tile--portrait \"Iklan minuman, 30 detikTVC dan i\"",
+   "msg": "ends at x 187; the right line is 366",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Iklan minuman, 30 detikTVC dan i\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#karya a.tile.tile--portrait \"Video produk kopi seduh, 45 deti\"",
+   "msg": "starts at x 203; the lines are 24 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Video produk kopi seduh, 45 deti\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "#karya a.tile.tile--portrait \"Video produk jam tangan, 20 deti\"",
+   "msg": "ends at x 187; the right line is 366",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Video produk jam tangan, 20 deti\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#karya a.tile.tile--portrait \"Iklan perawatan kulit, 15 detikT\"",
+   "msg": "starts at x 203; the lines are 24 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Iklan perawatan kulit, 15 detikT\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "#karya a.tile.tile--portrait \"Video produk parfum, 30 detikVid\"",
+   "msg": "ends at x 187; the right line is 366",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Video produk parfum, 30 detikVid\""
+   ]
+  },
+  {
+   "check": "edge-left",
+   "where": "#karya a.tile.tile--portrait \"Brand film kota malam, 90 detikB\"",
+   "msg": "starts at x 203; the lines are 24 and the column starts",
+   "fix": "start it on the .wrap left line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-left"
+   ],
+   "wheres": [
+    "#karya a.tile.tile--portrait \"Brand film kota malam, 90 detikB\""
+   ]
+  },
+  {
+   "check": "neighbour",
+   "where": "#harga section.section \"3 paket video. Harga final mengi\"",
+   "msg": "framed, 30px of #tentang section.section \"Nama Ignitale. Ignite dan tale, \" shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#harga section.section \"3 paket video. Harga final mengi\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "scroll-reveal",
+   "where": "section#proses > div.wrap > div.frame.fill \"Brief Produksi 16:9 YouTube 9:16 Reels 1\"",
+   "msg": "starts \"color\" (0.9 s) the moment it is scrolled into view (an IntersectionObserver) on div.dg-node.dg-node--pill:nth-of-type(3)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#proses > div.wrap > div.frame.fill \"Brief Produksi 16:9 YouTube 9:16 Reels 1\""
+   ],
+   "reason": "the kit's own diagram (assets/diagrams, unchanged) starts its 3.2 s pulse loop when on screen, as diagrams.md says ('It runs only on screen'); nothing fades or rises, the nodes are drawn at rest"
+  },
+  {
+   "check": "cut-text",
+   "where": "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Brief\"",
+   "msg": "runs past the edge of its box div.frame.fill > div.dg > div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) (and 4 more like it: \"16:9\", \"9:16\", \"1:1\", \"Tayang\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.dg-nodes > div.dg-node.dg-node--tile:nth-of-type(1) > span.dg-cap > span.dg-cap__l \"Brief\""
+   ],
+   "reason": "the kit's diagram phone layout (unchanged) sets each label under its 32px icon tile, wider than the tile by design; every label reads whole in the 390 shot"
+  }
+ ],
+ "warnCount": 14,
+ "at": "2026-12-10T14:28:23.363Z",
+ "openTold": true
+}

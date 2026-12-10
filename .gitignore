@@ -1,0 +1,11 @@
+node_modules
+dist
+.output
+.netlify
+.tanstack
+.env
+.env.*
+!.env.example
+shots
+.taste-skill/chrome-*
+.taste-skill/gate

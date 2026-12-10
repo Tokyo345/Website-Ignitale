@@ -1,0 +1,11 @@
+{
+ "page": "dist/client/index.html",
+ "url": null,
+ "root": "dist/client",
+ "kind": "software",
+ "category": "AI commercial video production for brands",
+ "primary": "Kirim brief",
+ "rounds": 3,
+ "start": "2026-12-10T13:26:37.976Z",
+ "by": "gate.mjs --start"
+}

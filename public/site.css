@@ -1,0 +1,80 @@
+/* The palette and type as start.mjs printed them for the client's own colours
+   (start.mjs brand --page software --bg #0E0E10 --ink #F5F1EA --accent #FF6B1A --surface #1A1A1F --muted #A09A92
+   --type urbanist --radius soft). Keep this block as printed; fonts are self-hosted (@fontsource, PRD 4.2). */
+:root {
+  --p-bg: #0e0e10; --p-surface: #1a1a1f; --p-ink: #f5f1ea; --p-muted: #a09a92;
+  --p-accent: #ff6b1a; --p-accent-ink: #0e0e10; --p-action: #ff6b1a; --p-action-ink: #0e0e10;
+  --p-inv-bg: #f5f1ea; --p-inv-surface: #e2dfd8; --p-inv-ink: #0e0e10; --p-inv-muted: #5b5959;
+  --p-inv-accent: #0e0e10; --p-inv-accent-ink: #f5f1ea; --p-inv-action: #0e0e10; --p-inv-action-ink: #f5f1ea;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* page CSS: the client's logo files (no tint, no glow: logo rules), and what sits inside a visual */
+.site-logo { display: block; height: 32px; width: auto; }
+.site-logo--footer { height: 40px; }
+
+/* the process steps: a plain ordered row above the one [data-visual] frame */
+.steps-row { list-style: none; margin: 0 0 var(--s-7); padding: 0; }
+.steps-row > li { display: grid; gap: var(--s-3); align-content: start; }
+.steps-row .step-title { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
+.proses-frame { min-height: 320px; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; }
+.proses-frame > .dg { width: min(100%, 1000px); }
+
+.price-foot { margin-top: var(--s-5); }
+
+/* inner pages: a section grows with what it holds (the home page keeps the one-or-two-screen sections) */
+main > .section.flow { height: auto; min-height: 100svh; }
+main > .section.flow + .section.flow { min-height: 0; }
+.page-head + .section.flow, .section.flow + .section.flow { padding-top: var(--s-9); }
+.scope-list { margin-top: var(--s-6); }
+.case-cta { margin-top: var(--s-7); }
+.page-head .t-lead { max-width: 62ch; }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-bottom: var(--s-7); }
+.filters .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #000; }
+.player > :is(video, img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.case-cols { margin-top: var(--s-7); }
+.case-cols h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-3); }
+.compare { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.compare th, .compare td { text-align: left; padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line); vertical-align: top; font-size: var(--t-body); }
+.compare thead th { font-weight: 500; }
+.compare tbody th { font-weight: 500; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+.legal-text { max-width: 68ch; display: grid; gap: var(--s-5); }
+.legal-text h2 { font-size: var(--t-h3); }
+.field select, .field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: var(--r-sm); padding: 12px 14px; }
+.field select { height: 48px; }
+.field textarea { min-height: 144px; resize: vertical; }
+.field--check { display: flex; gap: var(--s-3); align-items: flex-start; }
+.field--check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--action); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-panel { background: var(--g-alt, var(--surface)); padding: var(--s-7); border-radius: var(--r-lg); }
+@media (max-width: 639px) { .form-panel { padding: var(--s-5); } }
+/* the price cards: each shows one example work of its package (PRD 2.1a), the same height on every card */
+.plan-panel { display: block; height: 232px; padding: 0; overflow: hidden; border-radius: var(--r-md); }
+.plan-panel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card--plan > .badge { justify-self: start; align-self: flex-start; width: fit-content; margin-top: calc(-1 * var(--s-2)); }
+@media (max-width: 639px) { .proses-frame { min-height: 280px; } }
+/* a phone: the split photographs take a fixed 4:5 frame under their text, never the whole stretched column */
+@media (max-width: 639px) {
+  :is(#layanan, #tentang) .frame--fill { flex: none; height: auto; aspect-ratio: 4 / 3; }
+  #layanan .rows p { display: none; }
+  #layanan .frame--fill { aspect-ratio: 16 / 9; }  /* the phone keeps each service's name and length; the line is on /layanan */
+}
+/* the narrowest phones (320): the services list grows with what it holds instead of running into the next section */
+@media (max-width: 379px) { main > #layanan.section { height: auto; min-height: 100lvh; } #layanan .grid.fill { flex: none; min-height: auto; } }
+/* a phone: the six works sit two to a row (three full rows) so the section stays within two screens; the price cards take a shorter example frame */
+@media (max-width: 639px) {
+  main > #karya.section { --hm: 1; }
+  #karya .wrap { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: var(--s-5) var(--s-4); align-content: start; }
+  #karya .group, #karya .wrap > .grid, #karya .group > .grid { display: contents; }
+  #karya .section-head { grid-column: 1 / -1; }
+  #karya .tile { grid-column: auto; }
+  #karya .tile h3 { font-size: var(--t-body, 1rem); }
+  #harga .plan-panel { height: 168px; }
+}
