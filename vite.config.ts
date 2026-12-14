@@ -16,6 +16,15 @@ const pages = [
 
 export default defineConfig({
   server: { port: 3000 },
+  // the 3D modules (the process objects) load lazily; listing them pre-bundles them at start, so the dev server never re-optimises
+  // mid-session (a re-optimise renames node_modules/.vite/deps, which OneDrive's file lock refuses with EPERM)
+  optimizeDeps: {
+    include: [
+      'three',
+      'three/examples/jsm/environments/RoomEnvironment.js',
+      'three/examples/jsm/geometries/RoundedBoxGeometry.js',
+    ],
+  },
   resolve: {
     alias: {
       '~': fileURLToPath(new URL('./src', import.meta.url)),

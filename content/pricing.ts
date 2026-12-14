@@ -58,3 +58,22 @@ export const rupiah = (n: number) =>
 export const juta = (n: number) => `Rp ${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(n / 1_000_000)} juta`
 
 export const priceNote = 'Harga belum termasuk PPN dan bisa berubah sesuai brief.'
+
+/** The billing toggle on the price cards (Hostinger-style period switch).
+ *  [DUMMY] The retainer terms below are an example. Set the real discount, length and wording, or set
+ *  `retainer.enabled` to false to hide the toggle and show per-project prices only. */
+export const billing = {
+  project: {
+    label: 'Per proyek',
+    note: 'Uang muka 50%, pelunasan sebelum file final dikirim.', // [DUMMY]
+  },
+  retainer: {
+    enabled: true,
+    label: 'Retainer 3 bulan',
+    months: 3, // [DUMMY] one video a month for this many months
+    discount: 0.15, // [DUMMY] 15% off each video
+  },
+}
+
+/** the per-video price on the retainer, rounded to the nearest Rp 25.000 */
+export const retainerPrice = (n: number) => Math.round((n * (1 - billing.retainer.discount)) / 25_000) * 25_000

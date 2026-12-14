@@ -2,7 +2,8 @@ import { createFileRoute } from '@tanstack/react-router'
 import { seo } from '~/lib/seo'
 import { Page, PageHead } from '~/components/Page'
 import { WorkTile } from '~/components/WorkTile'
-import { pricing, rupiah, priceNote } from '../../content/pricing'
+import { priceNote } from '../../content/pricing'
+import { PricingCards } from '~/components/PricingCards'
 import { workBySlug } from '../../content/works'
 
 export const Route = createFileRoute('/harga')({
@@ -21,20 +22,7 @@ function Harga() {
   return (
     <Page current="harga">
       <PageHead id="harga" title="Paket dan harga video" lead={`Pilih paket yang paling dekat dengan kebutuhanmu, harga final kami kirim setelah membaca brief. ${priceNote}`}>
-        <div className="grid">
-          {pricing.map((p) => (
-            <article key={p.id} className={`card card--plan span-3${p.highlight ? ' is-featured' : ''}`}>
-              <h3>{p.name}</h3>
-              {p.highlight && <span className="badge">Paling populer</span>}
-              <p className="muted">{p.bestFor}</p>
-              <div className="price">
-                {p.priceFrom ? <><span className="t-small muted">mulai</span><span className="t-stat">{rupiah(p.priceFrom)}</span></> : <span className="t-stat">Sesuai brief</span>}
-              </div>
-              <a className="btn btn--secondary" href={`/kontak?paket=${p.id}#brief`}>Minta penawaran</a>
-              <ul className="checks">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-            </article>
-          ))}
-        </div>
+        <PricingCards />
       </PageHead>
       <section className="section flow" aria-labelledby="cmp-h">
         <div className="wrap">

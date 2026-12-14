@@ -1,0 +1,425 @@
+/*
+  Ignitale page layer: the design system on top of the kit, the trail hero, the process objects, the
+  insight charts, the price cards and the section transitions.
+  Rules this file keeps:
+  - Colour is solid. No gradient fills anywhere (they read as generated); depth comes from light in the process
+    objects, from hairline rims and from solid surfaces of the brand palette.
+  - Spacing is the kit's 4-point scale (--s-1 4 ... --s-10 128). Inside an item 4-8, between siblings 12-24,
+    between blocks 24-32, between sections the section padding. Every number below is one of these.
+  - Interaction (after threeui.com/saltmere): controls are pills with a 1px rim; on hover the rim lights,
+    the control lifts 2px and its icon nudges 2px toward where it goes, all on one ease (--ig-ease, 340ms).
+*/
+:root {
+  --ig-black: #0e0e10;      /* Cinema Black: page ground */
+  --ig-charcoal: #1a1a1f;   /* Charcoal: cards, panels */
+  --ig-panel: #141418;      /* between the two */
+  --ig-smoke: #2c2c33;      /* Smoke: borders, dividers */
+  --ig-ember: #ff6b1a;      /* Ember: CTA, highlight (about 10% of a screen) */
+  --ig-ember-ink: #b8460e;  /* Ember as text on a light ground (4.6:1 on Ivory) */
+  --ig-flame: #ff8a3d;      /* Flame: hover */
+  --ig-gold: #e8b86d;       /* Soft Gold: badges, stats, small details */
+  --ig-ivory: #f5f1ea;      /* Ivory: headings, body */
+  --ig-ash: #a09a92;        /* Ash: captions, labels (6.9:1 on Cinema Black) */
+  --ig-rim: rgba(245, 241, 234, 0.16);      /* a control's resting rim */
+  --ig-rim-hot: rgba(245, 241, 234, 0.56);  /* its lit rim */
+  --ig-glass: rgba(14, 14, 16, 0.72);       /* a solid tint over a 3D scene */
+  --ig-ease: cubic-bezier(.22, .7, .23, 1);
+  --ig-dur: 340ms;
+  --ig-focus: 0 0 0 2px var(--ig-black), 0 0 0 4px var(--ig-flame);
+  --btn-h: 48px;
+}
+
+/* ============================================================== 0. SYSTEM: controls, cards, links */
+.btn { height: var(--btn-h); padding: 0 var(--s-5); transition: background-color var(--ig-dur) var(--ig-ease), color var(--ig-dur) var(--ig-ease), border-color var(--ig-dur) var(--ig-ease), transform var(--ig-dur) var(--ig-ease); }
+html:not([data-motion="off"]) .btn--primary:hover { background: var(--ig-flame); }  /* the kit's hover mixes toward the ground; Flame is the brand's hover */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { transform: translateY(-2px); }
+}
+.btn:focus-visible, .pill-link:focus-visible, .dh__seg button:focus-visible { outline: none; box-shadow: var(--ig-focus); }
+
+/* the pill with a disc (Saltmere's action): a label, then a round well with an arrow that leans where it goes */
+.pill-link {
+  display: inline-flex; align-items: center; gap: var(--s-3); height: var(--btn-h); padding: 0 var(--s-1) 0 var(--s-5);
+  border: 1px solid var(--ig-rim); border-radius: 999px; color: inherit; text-decoration: none; white-space: nowrap;
+  font: 500 var(--t-body)/1 var(--font-text);
+  transition: border-color var(--ig-dur) var(--ig-ease), background-color var(--ig-dur) var(--ig-ease), transform var(--ig-dur) var(--ig-ease), color var(--ig-dur) var(--ig-ease);
+}
+.pill-link__disc { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ig-ivory); color: var(--ig-black); transition: background-color var(--ig-dur) var(--ig-ease), color var(--ig-dur) var(--ig-ease); }
+.pill-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ig-dur) var(--ig-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .pill-link:hover { border-color: var(--ig-rim-hot); transform: translateY(-2px); }
+  .pill-link:hover svg { transform: translate(2px, -2px); }
+}
+
+/* cards in a grid lift and light their rim under the pointer (works, process, prices) */
+@media (hover: hover) and (pointer: fine) {
+  .tile { transition: transform var(--ig-dur) var(--ig-ease); }
+  .tile:hover { transform: translateY(-4px); }
+}
+
+/* ============================================================== 1. HERO (src/components/hero/TrailHero.tsx)
+   After the Loop Dept reference: the wordmark, three rails, the stage with one abstract frame, the trail the
+   pointer leaves, the play button, and the statement at the foot. Flat and solid: Cinema Black ground, Ivory
+   type, Ember for the one action and the accent. 4pt spacing throughout. */
+main > section.th.section--hero { height: auto; min-height: 0; padding: 0; overflow: hidden; isolation: isolate; background: var(--ig-black); color: var(--ig-ivory); }
+main > section.th > .wrap.th__inner {
+  position: relative; height: auto; min-height: max(720px, 100svh);
+  display: flex; flex-direction: column; justify-content: space-between; row-gap: 0;  /* the kit's hero wrap gap doubled the margins */
+  padding: calc(var(--nav) + var(--s-7)) 0 var(--s-7);
+}
+.th__top, .th__foot { position: relative; z-index: 1; }
+
+/* the wordmark: as wide as the column, cut tight */
+.th__word {
+  margin: 0 0 var(--s-5) -0.04em; color: var(--ig-ivory);
+  font: 600 clamp(80px, min(19.2vw, 34vh), 300px)/0.88 var(--font-display); letter-spacing: -0.05em; text-transform: uppercase;
+}
+
+/* the rails: three short columns of facts in small capitals */
+.th__rails { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-8); }
+.th__rails ul { list-style: none; margin: 0; padding: 0; font: 600 13px/20px var(--font-text); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ig-ash); }
+.th__rails ul li:first-child { color: var(--ig-ivory); }
+.th__links { text-align: right; }
+.th__links li, .th__links li:first-child { color: var(--ig-ivory); }
+.th__links a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: transparent; transition: text-decoration-color var(--ig-dur) var(--ig-ease); }
+.th__links a:hover, .th__links a:focus-visible { text-decoration-color: currentColor; }
+
+/* the stage: one frame resting right of centre; it steps aside while a trail is drawn */
+.th__stage, .th__trail { position: absolute; inset: 0; pointer-events: none; }
+.th__stage { z-index: 2; }
+.th__trail { z-index: 3; }
+.th__intro {
+  position: absolute; top: 50%; left: 62%; width: clamp(152px, 16vw, 236px);
+  transform: translate(-50%, -50%) rotate(6deg); transition: opacity 200ms linear;
+  animation: th-arrive 750ms cubic-bezier(.19, 1, .22, 1) backwards;  /* backwards: once landed, the trail can fade it */
+}
+.th__intro span { display: block; margin-top: var(--s-2); text-align: right; white-space: nowrap; font: 600 12px/16px var(--font-text); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ig-ash); }
+.th__art, .th__stamp { aspect-ratio: 384 / 336; overflow: hidden; border-radius: var(--s-1); outline: 1px solid rgba(245, 241, 234, 0.12); outline-offset: -1px; }
+.th__art svg, .th__stamp svg { display: block; width: 100%; height: 100%; }
+.is-trailing .th__intro { opacity: 0; }
+.th__stamp { position: absolute; left: 0; top: 0; width: clamp(128px, 16vw, 236px); transform-origin: center; will-change: transform, opacity; }
+@keyframes th-arrive { from { opacity: 0; transform: translate(-50%, -43%) rotate(-2deg) scale(.86); } to { opacity: 1; transform: translate(-50%, -50%) rotate(6deg); } }
+
+/* stamp motion: the loops (stamps.ts) */
+.th__stamp .st-spin, .th__art .st-spin { transform-box: view-box; transform-origin: 192px 168px; animation: st-spin 2.4s linear infinite; }
+.th__stamp .st-scan { animation: st-scan 1.6s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+.th__stamp .st-bar { transform-box: fill-box; transform-origin: 50% 50%; animation: st-bar 0.9s ease-in-out infinite alternate; }
+.th__stamp .st-ping { transform-box: fill-box; transform-origin: 50% 50%; animation: st-ping 1.4s cubic-bezier(.22, 1, .36, 1) infinite; }
+.th__stamp .st-ping--late { animation-delay: -0.7s; }
+@keyframes st-spin { to { transform: rotate(360deg); } }
+@keyframes st-scan { to { transform: translateX(272px); } }
+@keyframes st-bar { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes st-ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.3); opacity: 0; } }
+
+/* the play button (the reference's experiment line) */
+.th__experiment { position: relative; z-index: 4; align-self: flex-start; display: flex; align-items: center; gap: var(--s-3); margin-block: var(--s-7); font: 600 14px/20px var(--font-text); }
+.th__experiment button {
+  display: inline-flex; align-items: center; gap: var(--s-2); height: 40px; padding: 0 var(--s-4); border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--ig-ember); color: var(--ig-black); font: inherit;
+  transition: background-color var(--ig-dur) var(--ig-ease), transform var(--ig-dur) var(--ig-ease);
+}
+.th__experiment button:hover { background: var(--ig-flame); }
+@media (hover: hover) and (pointer: fine) { .th__experiment button:hover { transform: translateY(-2px); } }
+.th__experiment button:focus-visible { outline: none; box-shadow: var(--ig-focus); }
+.th__experiment i { width: 0; height: 0; border-block: 4px solid transparent; border-left: 6px solid currentColor; }
+.th__hint { color: var(--ig-ash); }
+
+/* the foot: the statement left, the line and the actions right */
+.th__foot { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s-9); }
+.th__foot h2 { margin: 0; max-width: 18ch; font: 500 clamp(28px, 2.4vw, 36px)/1.12 var(--font-display); letter-spacing: -0.03em; color: var(--ig-ivory); }
+.th__accent { color: var(--ig-ember); }
+.th__foot p { margin: 0; max-width: 40ch; font-size: var(--t-lead); line-height: 28px; color: var(--ig-ash); }
+.th__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-5); }
+
+@media (max-width: 1023px) {
+  .th__rails { gap: var(--s-6); }
+  .th__foot { gap: var(--s-7); }
+}
+@media (max-width: 767px) {
+  main > section.th > .wrap.th__inner { min-height: max(720px, 100svh); padding: calc(var(--nav) + var(--s-6)) 0 var(--s-6); }
+  .th__word { font-size: clamp(64px, 19vw, 144px); margin-bottom: var(--s-4); }
+  .th__rails { grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  .th__rails ul { font-size: 12px; line-height: 16px; }
+  .th__links { grid-column: 1 / -1; text-align: left; display: flex; gap: var(--s-4); }
+  .th__intro { left: 72%; top: 50%; width: 128px; }
+  .th__hint { display: none; }  /* as in the reference: the frame sits beside the button instead */
+  .th__stamp { width: 132px; }
+  .th__experiment { margin-block: var(--s-6); }
+  .th__foot { grid-template-columns: 1fr; gap: var(--s-4); }
+  .th__foot h2 { font-size: 28px; }
+  .th__foot p { font-size: var(--t-body); line-height: 24px; }
+  .th__actions { margin-top: var(--s-4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .th__intro { animation: none; }
+  .th__stamp { will-change: auto; }
+  .th__stamp :is(.st-spin, .st-scan, .st-bar, .st-ping) { animation: none; }
+  .th__stamp .st-ping { opacity: 0; }
+}
+
+/* ============================================================== 1b. PROCESS OBJECTS (#proses)
+   Saltmere's feature cards: an 8px frame round a quiet stage holding a lit object, the words under it.
+   Card 8 / stage radius 12 (20 - 8) / body 16 / 8 between its lines. Hover: rim lights, card lifts 4px,
+   the object turns toward the pointer and an ember edge light comes up in the scene. */
+.po { list-style: none; margin: 0; padding: 0; grid-auto-rows: 1fr; min-height: 0; }
+.po__card {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding: var(--s-2);
+  background: var(--ig-charcoal); border: 1px solid var(--ig-smoke); border-radius: var(--r-lg); outline: none;
+  transition: transform var(--ig-dur) var(--ig-ease), border-color var(--ig-dur) var(--ig-ease);
+}
+.po__stage { position: relative; min-height: 200px; border-radius: calc(var(--r-lg) - var(--s-2)); background: var(--ig-panel); overflow: hidden; }
+.po__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.po__num { position: absolute; z-index: 1; top: var(--s-3); left: var(--s-3); font: 400 12px/16px var(--font-mono); color: var(--ig-ash); letter-spacing: 0.04em; }
+.po__body { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-4) var(--s-3); }
+.po__meta { margin: 0; display: flex; justify-content: space-between; gap: var(--s-3); font: 400 12px/16px var(--font-mono); color: var(--ig-ash); letter-spacing: 0.02em; text-transform: uppercase; }
+.po__meta span:last-child { color: var(--ig-gold); text-transform: none; }
+.po__title { margin: 0; font: 500 var(--t-card)/28px var(--font-text); letter-spacing: -0.01em; color: var(--ig-ivory); }
+/* two title lines and three text lines kept on desktop, so the four stages end on one line */
+@media (min-width: 1024px) { .po__title { min-height: 56px; } .po__text { min-height: 60px; } }
+.po__text { margin: 0; font-size: var(--t-small); line-height: 20px; color: var(--ig-ash); }
+.po__card:focus-visible { box-shadow: var(--ig-focus); }
+@media (hover: hover) and (pointer: fine) {
+  .po__card:hover { transform: translateY(-4px); border-color: rgba(245, 241, 234, 0.32); }
+}
+@media (max-width: 1023px) {
+  .po { grid-auto-rows: auto; }
+  .po > .po__card.span-3 { grid-column: auto / span 6; }
+  .po__stage { min-height: 220px; }
+}
+@media (max-width: 639px) {
+  .po > .po__card.span-3 { grid-column: 1 / -1; }
+  .po__stage { min-height: 160px; }
+  /* the two phone screens are one column that runs on (the kit's g2m split left the first screen empty under the h2) */
+  main > #proses.g2m > .wrap { display: flex; flex-direction: column; row-gap: 0; }
+  #proses .po { flex: none; }
+}
+
+/* ============================================================== 2. SEGMENTED TOGGLE (shared) */
+.seg {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; padding: 4px; gap: 4px;
+  background: var(--ig-charcoal); border: 1px solid var(--ig-smoke); border-radius: 999px;
+}
+.seg__thumb {
+  position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; border-radius: 999px; background: var(--ig-ivory);
+  transition: transform 420ms cubic-bezier(.2, .8, .2, 1), width 420ms cubic-bezier(.2, .8, .2, 1);
+}
+.seg button {
+  position: relative; z-index: 1; min-height: 44px; padding: 0 var(--s-5); border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 500 var(--t-small)/1 var(--font-text); color: var(--ig-ash); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  transition: color 300ms var(--ease);
+}
+.seg button:hover { color: var(--ig-ivory); }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"] { color: var(--ig-black); }
+.seg button:focus-visible { outline: none; box-shadow: var(--ig-focus); }
+.seg__save { font-size: 12px; line-height: 16px; font-weight: 600; padding: 0 var(--s-2); border-radius: 999px; background: rgba(255, 107, 26, 0.16); color: var(--ig-flame); }
+.seg button[aria-pressed="true"] .seg__save { background: var(--ig-ember); color: var(--ig-black); }
+@media (prefers-reduced-motion: reduce) { .seg__thumb { transition: none; } }
+@media (max-width: 639px) { .seg button { padding: 0 var(--s-4); } }
+
+/* ============================================================== 3. INSIGHT CHARTS */
+main > section.ix { height: auto; min-height: 100svh; }
+.ix__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); }
+.ix__head h2 { max-width: 18ch; }
+.ix__head h2 em { font-style: normal; color: var(--ig-gold); }
+.ix__panel {
+  margin-top: var(--s-7); display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s-7);
+  padding: var(--s-7); background: var(--ig-charcoal); border: 1px solid var(--ig-smoke); border-radius: var(--r-lg);
+  position: relative; overflow: hidden;
+}
+.ix__chart { position: relative; min-width: 0; }
+.ix__charthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); margin-bottom: var(--s-5); }
+.ix__title { margin: 0; font: 500 var(--t-card)/1.35 var(--font-text); color: var(--ig-ivory); max-width: 44ch; }
+.ix__flag { display: inline-flex; align-items: center; gap: var(--s-2); height: 24px; padding: 0 var(--s-3); border-radius: 999px; border: 1px dashed rgba(232, 184, 109, 0.6); color: var(--ig-gold); font: 400 11px/1 var(--font-mono); letter-spacing: 0.02em; white-space: nowrap; }
+.ix__legend { display: flex; flex-wrap: wrap; gap: var(--s-5); list-style: none; margin: 0 0 var(--s-3); padding: 0; font-size: var(--t-small); color: var(--ig-ivory); }
+.ix__legend li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.ix__key { width: 16px; height: 0; border-top: 3px solid var(--ig-ember); border-radius: 2px; }
+.ix__key--base { border-top: 2px dashed var(--ig-ash); }
+.ix__key--bar { width: 12px; height: 12px; border: 0; border-radius: 3px; background: var(--ig-ember); }
+.ix__key--bar.ix__key--base { background: var(--ig-smoke); box-shadow: inset 0 0 0 1.5px var(--ig-ash); }  /* solid, outlined: no hatch */
+.ix__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ix__grid line { stroke: var(--ig-smoke); stroke-width: 1; }
+.ix__axis text { fill: var(--ig-ash); font: 400 12px var(--font-mono); }
+.ix__line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ix__line--accent { stroke: var(--ig-ember); }
+.ix__line--base { stroke: var(--ig-ash); stroke-dasharray: 6 6; stroke-width: 2; }
+.ix__area { fill: var(--ig-ember); fill-opacity: 0.1; }  /* one flat tint under the line, no fade */
+.ix__dot { stroke: var(--ig-charcoal); stroke-width: 2; }
+.ix__dot--accent { fill: var(--ig-ember); }
+.ix__dot--base { fill: var(--ig-ash); }
+.ix__endlabel { font: 500 13px var(--font-text); fill: var(--ig-ivory); }
+.ix__bar--accent { fill: var(--ig-ember); }
+.ix__bar--base { fill: var(--ig-smoke); stroke: var(--ig-ash); stroke-width: 1.5; }
+.ix__val { font: 500 12px var(--font-mono); fill: var(--ig-ivory); }
+.ix__cross { stroke: var(--ig-ivory); stroke-opacity: 0.35; stroke-width: 1; stroke-dasharray: 3 3; }
+.ix__hit { fill: transparent; cursor: crosshair; }
+.ix__hit:focus-visible { outline: none; fill: rgba(245, 241, 234, 0.05); }
+.ix__tip {
+  position: absolute; z-index: 3; pointer-events: none; min-width: 200px; padding: var(--s-3) var(--s-4);
+  background: var(--ig-black); border: 1px solid var(--ig-smoke); border-radius: var(--r-sm); box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+  font-size: var(--t-small); transform: translate(-50%, calc(-100% - 12px)); transition: opacity 150ms var(--ease); opacity: 0;
+}
+.ix__tip.is-on { opacity: 1; }
+.ix__tip p { margin: 0 0 var(--s-2); font: 400 12px/1 var(--font-mono); color: var(--ig-ash); }
+.ix__tip dl { margin: 0; display: grid; gap: var(--s-1); }
+.ix__tip dl > div { display: flex; justify-content: space-between; gap: var(--s-4); }
+.ix__tip dt { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--s-2); color: var(--ig-ivory); }
+.ix__tip dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--ig-ivory); font-weight: 600; }
+/* draw-in: a line traces, bars rise from the baseline, dots and labels arrive after */
+.ix__svg .ix__line { stroke-dashoffset: 0; }
+.ix[data-anim="0"] .ix__line--accent { stroke-dasharray: var(--len) var(--len); stroke-dashoffset: var(--len); }
+.ix[data-anim="0"] .ix__line--base { opacity: 0; }
+.ix[data-anim="0"] :is(.ix__area, .ix__dot, .ix__endlabel, .ix__val) { opacity: 0; }
+.ix[data-anim="0"] .ix__barg path { transform: scaleY(0); }
+.ix__line--accent { transition: stroke-dashoffset 1400ms cubic-bezier(.4, 0, .2, 1); }
+.ix__line--base { transition: opacity 600ms var(--ease) 200ms; }
+.ix__area { transition: opacity 900ms var(--ease) 500ms; }
+.ix__dot, .ix__endlabel, .ix__val { transition: opacity 400ms var(--ease) 900ms; }
+.ix__barg path { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 900ms cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 90ms), opacity 200ms ease; }
+
+.ix__side { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
+.ix__kpi { display: grid; gap: var(--s-1); padding-bottom: var(--s-5); border-bottom: 1px solid var(--ig-smoke); }
+.ix__kpi b { font: 500 clamp(40px, 2.4vw + 18px, 56px)/1 var(--font-display); letter-spacing: -0.03em; color: var(--ig-gold); font-variant-numeric: tabular-nums; }
+.ix__kpi span { color: var(--ig-ash); font-size: var(--t-small); }
+.ix__note { margin: 0; color: var(--ig-ivory); font-size: var(--t-body); line-height: 1.55; }
+.ix__src { margin: auto 0 0; color: var(--ig-ash); font: 400 12px/1.5 var(--font-mono); }
+.ix__table { margin-top: var(--s-5); }
+.ix__table summary { cursor: pointer; color: var(--ig-ash); font-size: var(--t-small); min-height: 44px; display: inline-flex; align-items: center; }
+.ix__table summary:focus-visible { outline: none; box-shadow: var(--ig-focus); border-radius: 4px; }
+.ix__table table { width: 100%; border-collapse: collapse; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.ix__table th, .ix__table td { text-align: left; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--ig-smoke); }
+.ix__table thead th { color: var(--ig-ash); font-weight: 500; }
+@media (max-width: 1023px) {
+  .ix__panel { grid-template-columns: minmax(0, 1fr); padding: var(--s-6); gap: var(--s-6); }
+  .ix__side { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .ix__note, .ix__src { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .ix__panel { padding: var(--s-5) var(--s-4); }
+  .ix__head .seg { width: 100%; }
+  .ix__head .seg button { padding: 0 var(--s-2); font-size: 13px; }
+  .ix__kpi b { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ix__line--accent, .ix__line--base, .ix__area, .ix__dot, .ix__endlabel, .ix__val, .ix__barg path { transition: none !important; }
+}
+
+/* ============================================================== 4. PRICE CARDS (Hostinger-style clarity) */
+main > section.px-sec { height: auto; min-height: 100svh; }
+.px__head { display: grid; justify-items: start; text-align: left; gap: var(--s-4); }  /* on the left line, as every other head */
+.px__head h2 { max-width: 20ch; }
+.px__toggle { display: flex; justify-content: flex-start; margin-top: var(--s-6); }
+.px__head p { color: var(--ig-ash); max-width: 56ch; margin: 0; }
+.px__assure { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-2) var(--s-6); list-style: none; margin: 0; padding: 0; color: var(--ig-ash); font-size: var(--t-small); }
+.px__assure li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.px__assure svg { width: 16px; height: 16px; stroke: var(--ig-gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.px__grid { margin-top: var(--s-6); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); align-items: stretch; }
+.px__card {
+  position: relative; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6);
+  background: var(--ig-charcoal); border: 1px solid var(--ig-smoke); border-radius: var(--r-lg);
+  transition: transform var(--ig-dur) var(--ig-ease), border-color var(--ig-dur) var(--ig-ease);
+}
+/* Saltmere's hover: the rim lights and the card lifts; no glow, no shadow bloom */
+@media (hover: hover) and (pointer: fine) { .px__card:hover { transform: translateY(-4px); border-color: rgba(245, 241, 234, 0.32); } }
+.px__card.is-featured { background: var(--ig-charcoal); border-color: var(--ig-ember); box-shadow: inset 0 0 0 1px var(--ig-ember); }
+.px__card.is-featured:hover { border-color: var(--ig-ember); }
+.px__ribbon {
+  position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+  height: 28px; padding: 0 var(--s-4); display: inline-flex; align-items: center; gap: var(--s-2); border-radius: 999px;
+  background: var(--ig-ember); color: var(--ig-black); font: 600 12px/1 var(--font-text); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.px__top { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); min-height: 24px; }
+.px__name { margin: 0; font: 600 24px/32px var(--font-display); letter-spacing: -0.02em; color: var(--ig-ivory); }
+.px__save { height: 24px; padding: 0 var(--s-3); display: inline-flex; align-items: center; border-radius: 999px; background: rgba(232, 184, 109, 0.14); color: var(--ig-gold); font: 600 12px/1 var(--font-text); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+.px__save[hidden] { display: inline-flex; visibility: hidden; opacity: 0; transform: scale(0.9); }
+.px__for { margin: 0; color: var(--ig-ash); font-size: var(--t-small); line-height: 20px; min-height: 40px; }
+.px__price { display: grid; gap: var(--s-1); padding-top: var(--s-2); }
+.px__was { min-height: 20px; color: var(--ig-ash); font: 400 var(--t-small)/20px var(--font-text); }
+.px__was s { text-decoration-thickness: 1px; text-decoration-color: rgba(160, 154, 146, 0.8); }
+.px__now { display: flex; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; color: var(--ig-ivory); font-variant-numeric: tabular-nums; }
+.px__cur { font: 500 20px/1 var(--font-display); color: var(--ig-ivory); align-self: flex-start; margin-top: var(--s-2); }
+.px__amt { font: 500 clamp(32px, 1.8vw + 14px, 48px)/1 var(--font-display); letter-spacing: -0.035em; }
+.px__from { width: 100%; color: var(--ig-ash); font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; }
+.px__card .btn { width: 100%; justify-content: center; min-height: 48px; }
+:is(.px__card, .px__custom) .btn.btn--secondary {
+  background: transparent; border: 1px solid rgba(245, 241, 234, 0.32); color: var(--ig-ivory); text-decoration: none; padding-inline: var(--s-5);
+}
+:is(.px__card, .px__custom) .btn.btn--secondary:hover { background: rgba(245, 241, 234, 0.06); border-color: var(--ig-ivory); }
+.px__custom .btn { min-height: 48px; }
+.px__card :is(.btn):focus-visible { outline: none; box-shadow: var(--ig-focus); }
+.px__card.is-featured html:not([data-motion="off"]) .btn--primary:hover { background: var(--ig-flame); }  /* the kit's hover mixes toward the ground; Flame is the brand's hover */
+.px__bill { margin: 0; min-height: 3em; color: var(--ig-ash); font-size: 12px; line-height: 1.5; }
+.px__bill b { color: var(--ig-ivory); font-weight: 500; }
+.px__rule { height: 1px; background: var(--ig-smoke); border: 0; margin: var(--s-1) 0; }
+.px__feat { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); font-size: var(--t-small); color: var(--ig-ivory); }
+.px__feat li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; line-height: 24px; }
+.px__feat svg { width: 20px; height: 20px; margin-top: 2px; stroke: var(--ig-ember); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.px__ex { margin-top: auto; padding-top: var(--s-2); font-size: var(--t-small); }
+.px__ex a { color: var(--ig-ash); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--ig-smoke); min-height: 44px; display: inline-flex; align-items: center; }
+.px__ex a:hover { color: var(--ig-ivory); text-decoration-color: var(--ig-ivory); }
+.px__custom {
+  margin-top: var(--s-5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-5) var(--s-6); border: 1px dashed var(--ig-smoke); border-radius: var(--r-lg);
+}
+.px__custom h3 { margin: 0; font: 600 18px/1.3 var(--font-display); }
+.px__custom p { margin: var(--s-1) 0 0; color: var(--ig-ash); font-size: var(--t-small); }
+.px__foot { margin-top: var(--s-5); text-align: left; color: var(--ig-ash); font-size: 12px; }
+.px__foot a { color: var(--ig-ivory); }
+/* the number changing with the toggle */
+.px__amt, .px__was, .px__bill { transition: opacity 220ms var(--ease), transform 220ms var(--ease); }
+.px.is-switching :is(.px__amt, .px__was, .px__bill) { opacity: 0; transform: translateY(6px); }
+@media (max-width: 1023px) {
+  .px__grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; gap: var(--s-7); }
+  .px__card.is-featured { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px__card, .px__amt, .px__was, .px__bill, .px__save { transition: none; }
+  .px__card:hover { transform: none; }
+}
+
+/* ============================================================== 7. SECTION TRANSITIONS (src/components/SectionMotion.tsx)
+   Enter: an ember thread burns across the top edge (900ms) and cools to a hairline; the h2 rises word by word out
+   of a mask (60ms apart); the cards follow (70ms apart). Leave: the section going recedes as the next one comes
+   over it (scroll-linked). Starting states only under html.sm (added by script), so nothing hides without it. */
+.sm-thread { position: absolute; z-index: 2; top: 0; left: var(--gut); right: var(--gut); height: 1px; pointer-events: none; }
+.sm-thread::before { content: ""; position: absolute; inset: 0; background: var(--ig-smoke); transform-origin: 0 50%; }
+.sm-thread i { position: absolute; top: -1px; left: 0; width: 100%; height: 3px; transform-origin: 0 50%; }
+.sm-thread i::before { content: ""; position: absolute; inset: 1px 0; background: var(--ig-ember); }
+.sm-thread i::after { content: ""; position: absolute; right: -4px; top: -2.5px; width: 8px; height: 8px; border-radius: 50%; background: var(--ig-flame); box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.18); }
+
+html.sm main > section:not(.is-in) .sm-thread::before { transform: scaleX(0); }
+html.sm main > section:not(.is-in) .sm-thread i { transform: scaleX(0); opacity: 1; }
+html.sm main > section.is-in .sm-thread::before { transform: scaleX(1); transition: transform 900ms var(--m-ease-io, cubic-bezier(.65, 0, .35, 1)); }
+html.sm main > section.is-in .sm-thread i { transform: scaleX(1); opacity: 0; transition: transform 900ms var(--m-ease-io, cubic-bezier(.65, 0, .35, 1)), opacity 700ms linear 900ms; }
+main > section:not(.is-in) .sm-thread i, html:not(.sm) .sm-thread i { opacity: 0; }
+
+.sm-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.sm-w > span { display: inline-block; }
+html.sm main > section:not(.is-in) .sm-w > span { transform: translateY(105%); }
+html.sm main > section.is-in .sm-w > span { transform: none; transition: transform 760ms var(--m-ease-enter, cubic-bezier(.22, 1, .36, 1)) calc(160ms + var(--w, 0) * 60ms); }
+
+html.sm main > section:not(.is-in) .sm-item { opacity: 0; transform: translateY(24px); }
+html.sm main > section.is-in .sm-item {
+  opacity: 1; transform: none;
+  transition: opacity 600ms var(--m-ease-enter, cubic-bezier(.22, 1, .36, 1)) calc(280ms + var(--sm-i, 0) * 70ms),
+              transform 760ms var(--m-ease-enter, cubic-bezier(.22, 1, .36, 1)) calc(280ms + var(--sm-i, 0) * 70ms);
+}
+/* once in, the cards' own hover transitions take over again */
+html.sm main > section.is-in .sm-item.po__card:hover { transition: transform var(--ig-dur) var(--ig-ease), border-color var(--ig-dur) var(--ig-ease); }
+html.sm main > section.is-instant :is(.sm-item, .sm-w > span, .sm-thread i),
+html.sm main > section.is-instant .sm-thread::before { transition: none !important; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(.section--hero) > .wrap {
+      transform-origin: 50% 100%;
+      animation: sm-leave linear both;
+      animation-timeline: view();
+      animation-range: exit calc(100% - 100svh) exit 100%;
+    }
+    @keyframes sm-leave { to { transform: scale(0.96) translateY(-24px); opacity: 0.32; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.sm main > section .sm-item, html.sm main > section .sm-w > span { opacity: 1 !important; transform: none !important; transition: none !important; }
+  html.sm main > section .sm-thread::before { transform: none !important; transition: none !important; }
+}

@@ -19,6 +19,7 @@ const css = [
   '/assets/icons/icon.css',
   '/assets/diagrams/diagram.css',
   '/site.css',
+  '/ignitale.css',
 ]
 
 export const Route = createRootRoute({

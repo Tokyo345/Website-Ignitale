@@ -19,11 +19,6 @@
 .site-logo--footer { height: 40px; }
 
 /* the process steps: a plain ordered row above the one [data-visual] frame */
-.steps-row { list-style: none; margin: 0 0 var(--s-7); padding: 0; }
-.steps-row > li { display: grid; gap: var(--s-3); align-content: start; }
-.steps-row .step-title { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; }
-.proses-frame { min-height: 320px; border-radius: var(--r-lg); overflow: hidden; display: grid; place-items: center; }
-.proses-frame > .dg { width: min(100%, 1000px); }
 
 .price-foot { margin-top: var(--s-5); }
 
@@ -47,7 +42,7 @@ main > .section.flow + .section.flow { min-height: 0; }
 .table-scroll { overflow-x: auto; }
 .legal-text { max-width: 68ch; display: grid; gap: var(--s-5); }
 .legal-text h2 { font-size: var(--t-h3); }
-.field select, .field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: var(--r-sm); padding: 12px 14px; }
+.field select, .field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: var(--r-sm); padding: var(--s-3) var(--s-4); }
 .field select { height: 48px; }
 .field textarea { min-height: 144px; resize: vertical; }
 .field--check { display: flex; gap: var(--s-3); align-items: flex-start; }
@@ -59,7 +54,6 @@ main > .section.flow + .section.flow { min-height: 0; }
 .plan-panel { display: block; height: 232px; padding: 0; overflow: hidden; border-radius: var(--r-md); }
 .plan-panel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card--plan > .badge { justify-self: start; align-self: flex-start; width: fit-content; margin-top: calc(-1 * var(--s-2)); }
-@media (max-width: 639px) { .proses-frame { min-height: 280px; } }
 /* a phone: the split photographs take a fixed 4:5 frame under their text, never the whole stretched column */
 @media (max-width: 639px) {
   :is(#layanan, #tentang) .frame--fill { flex: none; height: auto; aspect-ratio: 4 / 3; }
@@ -78,3 +72,8 @@ main > .section.flow + .section.flow { min-height: 0; }
   #karya .tile h3 { font-size: var(--t-body, 1rem); }
   #harga .plan-panel { height: 168px; }
 }
+
+/* #layanan rows: the name's link underline hugs the name (it ran the whole column and read as a stray rule),
+   and the line runs under both the name and the length, on the same left edge as the name */
+#layanan .rows__name { justify-self: start; }
+#layanan .rows > li > p { grid-column: 1 / -1; color: var(--muted); font-size: var(--t-small); line-height: 20px; }
